@@ -1,0 +1,14 @@
+% IEEEtran 系の論文用。クラスに合わせた言語用プリアンブルもここで読み込む。
+\usepackage{cite,stfloats,flushend}
+\AddToHook{package/cleveref/before}{%
+  \RequirePackage[hidelinks,bookmarksnumbered,setpagesize=false]{hyperref}%
+  \IfClassLoadedTF{IEEEtran_ja}{\RequirePackage{pxjahyper}}{}%
+}
+\IfClassLoadedTF{IEEEtran_ja}{%
+  \input{preamble/preamble_ja.tex}%
+  \newtheorem{theorem}{定理}%
+}{%
+  \input{preamble/preamble_en.tex}%
+  \newtheorem{theorem}{Theorem}%
+}
+\pgfplotsset{compat=1.18}
