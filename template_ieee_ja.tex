@@ -1,0 +1,30 @@
+\documentclass[journal,10pt,dvipdfmx]{IEEEtran_ja}
+\input{preamble/preamble_ieee.tex}
+
+\title{日本語論文の例}
+\author{著者名}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+複素共役の性質を例に、定理と証明の書き方を示す。
+\end{abstract}
+\begin{IEEEkeywords}
+複素共役、定理、証明
+\end{IEEEkeywords}
+
+\section{複素共役の性質}
+\begin{theorem}\label{thm:conjugate}
+任意の複素数 $z$ に対して $z\conj*{z}=|z|^2$ が成り立つ。
+\end{theorem}
+\begin{IEEEproof}
+$z=x+iy$（$x,y$ は実数）とおくと、$z\conj*{z}=(x+iy)(x-iy)=x^2+y^2$ である。
+\end{IEEEproof}
+
+本文では\cref{thm:conjugate}のように定理を参照する。
+文献の引用には番号が付く~\cite{last2013example}。
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

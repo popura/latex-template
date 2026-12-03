@@ -46,7 +46,7 @@
 \newcommand{\rnum}[1]{\setcounter{num}{#1} \roman{num}}
 \newcommand{\Rnum}[1]{\setcounter{num}{#1} \Roman{num}}
 
-\newcommand{\conj}[1]{\overline{#1}}
+\NewDocumentCommand{\conj}{s m}{\IfBooleanTF{#1}{{#2}^{*}}{\overline{#2}}}
 \newcommand{\tp}[1]{#1^\top}
 \newcommand{\htp}[1]{#1^\mathrm{H}}
 \newcommand{\inv}[1]{#1^{-1}}
@@ -61,6 +61,7 @@
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator*{\argmin}{arg~min}
 \DeclareMathOperator*{\argmax}{arg~max}
+\DeclareMathOperator*{\maximize}{maximize}
 
 \DeclareMathOperator{\rect}{rect}
 \DeclareMathOperator{\sinc}{sinc}

@@ -13,7 +13,7 @@ latexmk -pdfdvi -interaction=nonstopmode template.tex
 
 ## 特徴
 
-- 日本語向けの `jsarticle` ベース
+- 日本語の技術文書向けの `jsarticle` と、日本語の IEEE 形式の草稿向けの `IEEEtran_ja` を収録
 - 2 段組みのサンプル文書を同梱
 - 数式、図、複数図、表、参考文献の最小例を収録
 - `cleveref` による参照表記を日本語・英語で切り替え可能
@@ -25,13 +25,17 @@ latexmk -pdfdvi -interaction=nonstopmode template.tex
 
 ```text
 .
-├── template.tex                    # ひな形となる本文
+├── template.tex                    # jsarticle の本文例
+├── template_ieee_ja.tex            # 日本語の IEEE 形式の本文例
+├── IEEEtran_ja.cls                 # upLaTeX 用の日本語クラス
+├── IEEEtran.cls                    # IEEEtran_ja が読み込む基底クラス
 ├── references.bib                  # BibTeX のサンプル
 ├── latexmkrc                       # ビルド設定
 ├── preamble/
 │   ├── preamble_common.tex         # 共通パッケージ・マクロ
 │   ├── preamble_ja.tex             # 日本語参照設定
 │   ├── preamble_en.tex             # 英語参照設定
+│   ├── preamble_ieee.tex           # IEEE 論文用の定理、参照、PDF リンク
 │   └── preamble_lecturenote.tex    # 定理・定義・演習などの追加環境
 └── figs/
     ├── big.pdf
@@ -95,6 +99,27 @@ latexmk -C template.tex
 新しい文書として使う場合は、`template.tex` を複製して好きな名前に変えて構いません。  
 たとえば `report.tex` をビルドすると、出力は `build/report.pdf` になります。
 
+## 日本語で IEEE 形式の草稿を書く
+
+`template_ieee_ja.tex` は、概要・キーワード・定理・証明・文献引用を含む本文例です。
+リポジトリのルートで次を実行すると、`build/template_ieee_ja.pdf` が生成されます。
+
+```bash
+latexmk template_ieee_ja.tex
+```
+
+新しい原稿では、冒頭に次の 2 行を書きます。
+
+```tex
+\documentclass[journal,10pt,dvipdfmx]{IEEEtran_ja}
+\input{preamble/preamble_ieee.tex}
+```
+
+`IEEEtran_ja.cls` は同梱の `IEEEtran.cls` にクラスオプションを渡し、見出しや図表名を日本語にします。
+和文フォントには `pxchfon` と原ノ味フォント、参考文献には TeX 環境の `IEEEtran.bst` を使います。
+論文用プリアンブルは日本語のしおりと相互参照のリンクを設定し、`theorem` 環境を「定理」と表示します。
+英語原稿ではクラス名を `IEEEtran` にすると、同じプリアンブルで英語の参照名と「Theorem」を使えます。
+
 ## 言語設定
 
 初期状態では `template.tex` で日本語向けプリアンブルを読み込んでいます。
@@ -110,10 +135,26 @@ latexmk -C template.tex
 ```
 
 `preamble_common.tex` は両者から共通で読み込まれます。
+数式では `\conj{z}` が上線、`\conj*{z}` が右肩の星で複素共役を表します。
+最大化問題の演算子には `\maximize_{x}` を使えます。
+
+## BibTeX の引用キー
+
+`references.bib` の引用キーは、**第 1 著者の姓（last name）＋ 発表年（西暦 4 桁）＋ タイトルの先頭語**を区切りなしでつなぎ、英字を小文字にします。
+英語タイトルの先頭にある冠詞 `a`、`an`、`the` は大文字・小文字を問わず読み飛ばします。
+和文タイトルに英題がない場合は、先頭語をローマ字で書きます。同じキーが重なる場合は末尾に `a`、`b` などを付けます。
+
+| 第 1 著者の姓 | 発表年 | タイトル | 引用キー |
+| --- | --- | --- | --- |
+| Last | 2013 | An Example of a Conference Paper | `last2013example` |
+| Researcher | 2021 | 完璧な論文のタイトル | `researcher2021kanpeki` |
+
+本文の `\cite{last2013example}` には、`references.bib` のエントリと同じキーを書きます。
 
 ## 講義ノート向け拡張
 
-定理、定義、補題、例、演習問題などを使いたい場合は、言語用プリアンブルに加えて `preamble_lecturenote.tex` を読み込みます。
+講義ノートで定理、定義、補題、例、演習問題を枠で囲むには、言語用プリアンブルに加えて `preamble_lecturenote.tex` を読み込みます。
+講義ノート用と IEEE 論文用はそれぞれ `theorem` を定義するため、原稿に合わせてどちらか一方を選びます。
 
 ```tex
 \input{preamble/preamble_ja.tex}
@@ -146,4 +187,5 @@ latexmk -C template.tex
 
 ## ライセンス
 
-このリポジトリは [MIT License](LICENSE) で公開されています。
+テンプレートのライセンスは [MIT License](LICENSE) です。
+同梱の IEEEtran クラスには LaTeX Project Public License 1.3 が適用されます。[IEEEtran.cls のライセンス表記](IEEEtran.cls)
